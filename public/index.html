@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi API</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #c4fcff;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      color: #1a1a1a;
+    }
+
+    .container { width: 100%; max-width: 660px; }
+
+    /* Header */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #cdffe8;
+      color: #01702a;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; }
+
+    h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+    .subtitle { font-size: 14px; color: #2a2a2a; }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 1.75rem 0 1rem;
+    }
+    .stat {
+      background: #80a1ac;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 11px; color: #dedcdc; margin-bottom: 4px; }
+    .stat-value { font-size: 20px; font-weight: 500; }
+
+    /* Base URL */
+    .base-url {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ebebeb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 1.5rem;
+    }
+    .base-url-label { font-size: 11px; color: #421616; flex-shrink: 0; }
+    .base-url code { font-family: 'SF Mono', monospace; font-size: 13px; }
+
+    /* Divider */
+    hr { border: none; border-top: 0.5px solid #8d2929; margin: 1.5rem 0; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #363636;
+      margin-bottom: 1rem;
+    }
+
+    /* Route cards */
+    .routes { display: flex; flex-direction: column; gap: 10px; }
+
+    .route-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #80a1ac;
+      border: 0.5px solid #00a372;
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .route-card:hover { border-color: #d10f0fde; background: #02c99e; }
+
+    .route-left { display: flex; align-items: center; gap: 12px; }
+
+    .method {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d6fcc;
+      min-width: 38px;
+      text-align: center;
+    }
+
+    .route-path {
+      font-family: 'SF Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .route-desc { font-size: 12px; color: #362e48; margin-top: 2px; }
+
+    .arrow { font-size: 18px; color: #ccc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="badge">
+      <span class="dot"></span> Servidor activo
+    </div>
+    <h1>Mi API con Express</h1>
+    <p class="subtitle">Documentación de rutas disponibles — v1.0.0</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Rutas</div>
+        <div class="stat-value">2</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Versión</div>
+        <div class="stat-value">1.0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Método</div>
+        <div class="stat-value">GET</div>
+      </div>
+    </div>
+
+    <div class="base-url">
+      <span class="base-url-label">BASE URL</span>
+      <code>http://localhost:3000</code>
+    </div>
+
+    <hr>
+    <p class="section-label">Endpoints</p>
+
+    <div class="routes">
+      <a href="/clientes" class="route-card">
+        <div class="route-left">
+          <span class="method">GET</span>
+          <div>
+            <div class="route-path">/clientes</div>
+            <div class="route-desc">Listado de todos los clientes registrados</div>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="/productos" class="route-card">
+        <div class="route-left">
+          <span class="method">GET</span>
+          <div>
+            <div class="route-path">/productos</div>
+            <div class="route-desc">Listado de todos los productos disponibles</div>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>
